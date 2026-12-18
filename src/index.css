@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-50: #F8F4F7;
+  --color-plum-100: #F1E9EF;
+  --color-plum-200: #E2D2DE;
+  --color-plum-300: #CAAEC3;
+  --color-plum-400: #A87E9D;
+  --color-plum-500: #875A7B;
+  --color-plum-600: #714B67;
+  --color-plum-700: #5C3B54;
+  --color-plum-800: #482E42;
+  --color-plum-900: #352131;
+
+  --color-canvas: #F8F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F1F6;
+  --color-hairline: #E5E1EC;
+  --color-hairline-strong: #D4CEE0;
+  --color-ink: #1E1B2E;
+  --color-ink-secondary: #534D66;
+  --color-ink-muted: #766F89;
+
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-arabic);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-latin);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum-600);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for enterprise data tables and sidebars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4CEE0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B4ABC6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
